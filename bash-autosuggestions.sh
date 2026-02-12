@@ -608,7 +608,7 @@ _bas_setup() {
     bind -x '"\eOF":    _bas_accept_end'
     bind -x '"\e[4~":   _bas_accept_end'
     bind -x '"\e[1;5C": _bas_accept_word'
-    bind -x '"\e[1;5D": _bas_accept_word'
+    bind -x '"\e[1;5D": _bas_kill_word_handler'
     bind -x '"\ef":     _bas_accept_word'
     bind -x '"\C-]":    _bas_dismiss'
 
