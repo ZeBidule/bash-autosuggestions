@@ -522,10 +522,10 @@ _bas_accept_word() {
         local remaining="${full:${#_bas_typed}}"
 
         local word="" i=0 len=${#remaining}
-        while (( i < len )) && [[ "${remaining:$i:1}" == " " ]]; do
+        while (( i < len )) && [[ "${remaining:$i:1}" == " " || "${remaining:$i:1}" == "." ]]; do
             word+="${remaining:$i:1}"; (( i++ ))
         done
-        while (( i < len )) && [[ "${remaining:$i:1}" != " " ]]; do
+        while (( i < len )) && [[ "${remaining:$i:1}" != " " && "${remaining:$i:1}" != "." ]]; do
             word+="${remaining:$i:1}"; (( i++ ))
         done
 
@@ -548,8 +548,8 @@ _bas_accept_word() {
         fi
     else
         local pos=$READLINE_POINT len=${#READLINE_LINE}
-        while (( pos < len )) && [[ "${READLINE_LINE:$pos:1}" != " " ]]; do (( pos++ )); done
-        while (( pos < len )) && [[ "${READLINE_LINE:$pos:1}" == " " ]]; do (( pos++ )); done
+        while (( pos < len )) && [[ "${READLINE_LINE:$pos:1}" != " " && "${READLINE_LINE:$pos:1}" != "." ]]; do (( pos++ )); done
+        while (( pos < len )) && [[ "${READLINE_LINE:$pos:1}" == " " || "${READLINE_LINE:$pos:1}" == "." ]]; do (( pos++ )); done
         READLINE_POINT=$pos
     fi
 }
