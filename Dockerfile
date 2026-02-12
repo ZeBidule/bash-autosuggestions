@@ -13,7 +13,6 @@ WORKDIR /home/tester
 
 # Copy the script and tests
 COPY --chown=tester:tester bash-autosuggestions.sh /home/tester/.local/share/bash-autosuggestions/bash-autosuggestions.sh
-COPY --chown=tester:tester test-automated.sh /home/tester/test-automated.sh
 
 # Seed bash history with realistic commands so suggestions appear immediately
 RUN mkdir -p /home/tester/.local/share/bash-autosuggestions && \
